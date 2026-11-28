@@ -1,13 +1,8 @@
 (() => {
   const gate=document.getElementById("gate"), home=document.getElementById("home");
-  const dateInput=document.getElementById("unlockDate"), error=document.getElementById("gateError");
   document.getElementById("unlockBtn").addEventListener("click",()=>{
-    if(!dateInput.value){error.textContent="আগে তারিখটা বেছে নাও, Tuba 💗";return;}
-    const chosen=new Date(dateInput.value+"T12:00:00");
-    if(chosen.getMonth()===6&&chosen.getDate()===3){
-      gate.classList.add("hidden");home.classList.remove("hidden");error.textContent="";
-      updateCounter();setInterval(updateCounter,1000);window.scrollTo(0,0);
-    }else error.textContent="তারিখটা ঠিক হয়নি। আরেকবার চেষ্টা করো 🥺";
+    gate.classList.add("hidden");home.classList.remove("hidden");
+    updateCounter();setInterval(updateCounter,1000);window.scrollTo(0,0);
   });
   const bn=n=>Math.floor(n).toLocaleString("bn-BD");
   const start=new Date(2026,7,28,0,0,0,0);
