@@ -23,6 +23,16 @@
     document.getElementById("totalSeconds").textContent=bn(totalSeconds);
   }
   document.getElementById("hugBtn").addEventListener("click",()=>{
-    document.getElementById("hugMessage").textContent="একটা অনেক বড়্ট্ট্ট Hug! 🧸💗 দূরে থেকেও অনেক ভালোবাসি!";
+    const hugMessage=document.getElementById("hugMessage");
+    hugMessage.replaceChildren();
+    const caption=document.createElement("span");
+    caption.textContent="একটা অনেক বড়্ট্ট্ট Hug! 🧸💗 দূরে থেকেও অনেক ভালোবাসি!";
+    hugMessage.appendChild(caption);
+    const gif=document.createElement("img");
+    gif.src="https://media.tenor.com/ivlixHuP8r0AAAAj/dudu-dudu-bubu.gif";
+    gif.alt="Dudu and Bubu giving a warm hug";
+    gif.loading="lazy";
+    gif.style.cssText="display:block;width:min(100%,280px);height:auto;margin:12px auto 0;border-radius:18px";
+    hugMessage.appendChild(gif);
   });
 })();
